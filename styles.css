@@ -1,3 +1,22 @@
+/* OpenDyslexic (SIL OFL 1.1), pinned to the v0.91.12 release of the official
+   repo. It is one of the fonts tested in Azzarello et al. (2026), which the
+   dyslexia note cites. */
+@font-face {
+    font-family: "OpenDyslexic";
+    src: url("https://cdn.jsdelivr.net/gh/antijingoist/opendyslexic@v0.91.12/compiled/OpenDyslexic-Regular.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "OpenDyslexic";
+    src: url("https://cdn.jsdelivr.net/gh/antijingoist/opendyslexic@v0.91.12/compiled/OpenDyslexic-Bold.woff2") format("woff2");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -69,8 +88,8 @@
 }
 
 :root.dyslexia-friendly {
-    --font-sans: "Lexend", "Noto Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    --font-display: "Lexend", "Rethink Sans", "Noto Sans", sans-serif;
+    --font-sans: "OpenDyslexic", "Noto Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-display: "OpenDyslexic", "Rethink Sans", "Noto Sans", sans-serif;
     --line-height-body: 1.8;
     --line-height-tight: 1.35;
 }
@@ -177,7 +196,7 @@ a {
    control turns on, so it stays legible to the people the option is for. */
 .dyslexia-heading,
 .dyslexia-note {
-    font-family: "Lexend", "Noto Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-family: "OpenDyslexic", "Noto Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     letter-spacing: 0.05em;
     word-spacing: 0.16em;
 }
