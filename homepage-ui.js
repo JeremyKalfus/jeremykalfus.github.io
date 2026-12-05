@@ -245,11 +245,39 @@ function initInfoButtons(documentObject = document) {
     });
   };
 
+  /* An inline tip opens to the right of its icon. Measured just before it
+     shows: if its one-line width would run past the viewport, it drops below
+     the line instead (see .info-anchor.is-below). */
+  const place = (button, tip) => {
+    const anchor = button.parentElement;
+
+    /* Placement is decided once, while closed. Re-measuring an open in-flow
+       note would pull it out of the layout for an instant, and phones answer
+       that by shifting the scroll under the user's finger. */
+    if (!anchor || !anchor.classList.contains("info-anchor") || getComputedStyle(tip).display !== "none") {
+      return;
+    }
+
+    /* A closed tip is display: none, so lay it out unseen for one synchronous
+       measurement. Fixed at the viewport origin it cannot widen the page,
+       which on a phone would rescale the viewport and nudge the scroll. */
+    anchor.classList.remove("is-below");
+    tip.style.cssText = "display: block; position: fixed; left: 0; top: 0; transform: none;";
+    const width = tip.offsetWidth;
+    tip.style.cssText = "";
+    const gapAndMargin = 20;
+    const room = documentObject.documentElement.clientWidth - button.getBoundingClientRect().right;
+    anchor.classList.toggle("is-below", width + gapAndMargin > room);
+  };
+
   pairs.forEach(({ button, tip }) => {
+    button.addEventListener("pointerenter", () => place(button, tip));
+    button.addEventListener("focus", () => place(button, tip));
     button.addEventListener("click", (event) => {
       event.stopPropagation();
       const open = tip.classList.contains("is-open");
       closeAll();
+      place(button, tip);
       button.classList.toggle("is-open", !open);
       tip.classList.toggle("is-open", !open);
     });
