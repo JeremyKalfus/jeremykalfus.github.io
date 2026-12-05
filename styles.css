@@ -620,6 +620,12 @@ iconify-icon {
     white-space: nowrap;
 }
 
+.tree-authors {
+    grid-column: 2 / 4;
+    color: var(--color-text-secondary);
+    font-size: 0.875em;
+}
+
 .tree-link {
     color: var(--color-text);
     text-decoration-thickness: 1px;
