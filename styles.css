@@ -621,9 +621,29 @@ iconify-icon {
 }
 
 .tree-authors {
+    position: relative;
     grid-column: 2 / 4;
     color: var(--color-text-secondary);
     font-size: 0.875em;
+}
+
+.tree-authors .info-button,
+.tree-authors .info-button iconify-icon {
+    width: 1em;
+    height: 1em;
+}
+
+.tree-authors .info-button {
+    margin-left: 0.2em;
+    vertical-align: -0.15em;
+}
+
+/* Anchored to the start of the authors line, which spans the full row, so
+   the tip stays on screen wherever the icon lands after wrapping. */
+.info-tip--start {
+    left: 0;
+    transform: none;
+    max-width: min(22rem, 100%);
 }
 
 .tree-link {
