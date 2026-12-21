@@ -63,14 +63,6 @@ function restartPanelEntrance(panel) {
   panel.classList.add("is-entering");
 }
 
-function refreshActivePanelMotion(documentObject = document) {
-  const activePanel = documentObject.querySelector("[data-view-panel].is-active");
-
-  if (isHTMLElement(activePanel) && !activePanel.hidden) {
-    restartPanelEntrance(activePanel);
-  }
-}
-
 function clearPanelMotion(documentObject = document) {
   documentObject.querySelectorAll("[data-view-panel].is-entering").forEach((panel) => {
     if (isHTMLElement(panel)) {
@@ -90,15 +82,15 @@ function setActiveView(viewName, viewTabs, panelMap, root = document.documentEle
 
   panelMap.forEach((panel, panelName) => {
     const isActive = panelName === viewName;
+    const wasHidden = panel.hidden;
     panel.hidden = !isActive;
     panel.classList.toggle("is-active", isActive);
 
     if (!animationsEnabled || !isActive) {
       panel.classList.remove("is-entering");
-      return;
+    } else if (wasHidden) {
+      restartPanelEntrance(panel);
     }
-
-    restartPanelEntrance(panel);
   });
 }
 
@@ -143,7 +135,6 @@ function initMotionControls(motionState, documentObject = document) {
       motionState.applyMotion(appliedMotion, documentObject.documentElement);
       toggle.checked = true;
       label.textContent = "On";
-      refreshActivePanelMotion(documentObject);
     } else {
       toggle.checked = false;
       label.textContent = "Off";
@@ -381,7 +372,6 @@ if (typeof module !== "undefined" && module.exports) {
     getMotionState,
     getThemeState,
     clearPanelMotion,
-    refreshActivePanelMotion,
     initContactLinks,
     initDyslexiaControls,
     initHomepageUi,
